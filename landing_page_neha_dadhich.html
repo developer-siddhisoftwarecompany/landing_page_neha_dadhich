@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Changer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background-color: #0b0c10;
+        }
+        /* Navbar */
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            background: transparent;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+        
+        header .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        header .logo img {
+            width: 40px;
+            margin-right: 10px;
+        }
+        
+        header .logo h2 {
+            color: #ccff33;
+            font-size: 20px;
+        }
+        
+        header nav a {
+            text-decoration: none;
+            color: #fff;
+            margin: 0 18px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        
+        header nav a:hover {
+            color: #ccff33;
+        }
+        /* Hero Section */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 160px 80px 80px 80px;
+            background: radial-gradient(circle at right, #95ff00 10%, #0b0c10 60%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 50%;
+        }
+        
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            color: #ccff33;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        
+        .hero-content h2 {
+            font-size: 44px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .hero-content ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content ul li::before {
+            content: '✔';
+            color: #ccff33;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .hero-buttons a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+        
+        .google-play {
+            background-color: #00ff66;
+            color: #000;
+        }
+        
+        .app-store {
+            background-color: #fff;
+            color: #000;
+        }
+        
+        .google-play:hover {
+            background-color: #7affb4;
+        }
+        
+        .app-store:hover {
+            background-color: #dcdcdc;
+        }
+        /* Hero Image */
+        
+        .hero-image {
+            width: 45%;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+        }
+        /* Floating chat bubbles */
+        
+        .bubble {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50px;
+            padding: 10px 20px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .bubble img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+        
+        .bubble1 {
+            top: 60px;
+            left: 30%;
+        }
+        
+        .bubble2 {
+            bottom: 100px;
+            left: 10%;
+        }
+        
+        .bubble3 {
+            bottom: 50px;
+            right: 15%;
+        }
+        
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero-image {
+                width: 80%;
+                margin-top: 40px;
+            }
+            .bubble {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="Logo">
+            <h2>AI Voice Changer</h2>
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">AI Voice</a>
+            <a href="#">About</a>
+            <a href="#">Features</a>
+            <a href="#">Perfect For</a>
+            <a href="#">How It Works</a>
+            <a href="#">Reviews</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AI Voice Changer</h1>
+            <h2>Funny Effect</h2>
+            <p>Experience Endless Innovation with AI Voice Changer</p>
+            <ul>
+                <li>Easily mimic your favourite celebrities.</li>
+                <li>Watch hilarious sound prank reels.</li>
+                <li>Convert text to speech effortlessly.</li>
+                <li>Add cool voice and video effects.</li>
+            </ul>
+            <div class="hero-buttons">
+                <a href="#" class="google-play">Google Play</a>
+                <a href="#" class="app-store">App Store</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/hero_1.svg" alt="AI Singer Illustration">
+        </div>
+    </section>
+
+</body>
+
+</html>
