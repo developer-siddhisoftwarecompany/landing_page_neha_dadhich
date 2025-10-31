@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Changer - Funny Effects</title>
+
+    <style>
+        /* --- 1. Global Reset & Variables --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         :root {
+            --color-dark-bg: #0d0d00;
+            /* Very dark/near-black background */
+            --color-glow-green: #cdff00;
+            /* Bright, neon green for glow and accents */
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #aaaaaa;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --grid-spacing: 25px;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* --- 2. The Unique Background Effect (Dark Shade + Glow + Grid) --- */
+            background-color: var(--color-dark-bg);
+            background-image: /* 1. Radial Gradient for the main Green Glow (positioned right) */
+            radial-gradient(circle at 100% 30%, rgba(205, 255, 0, 0.25) 0%, /* Semi-transparent bright green start */
+            rgba(205, 255, 0, 0.0) 50%/* Fades to transparent */
+            ), /* 2. Horizontal Grid Lines (subtle white lines) */
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), /* 3. Vertical Grid Lines (subtle white lines) */
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, var(--grid-spacing) var(--grid-spacing), var(--grid-spacing) var(--grid-spacing);
+            background-position: 0 0;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll due to potential gradient bleed */
+        }
+        /* --- 3. Page Layout Container --- */
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            flex-grow: 1;
+            /* Allows it to push the stats section to the bottom */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        /* --- 4. Hero Section (Top half) --- */
+        
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 80px;
+        }
+        
+        .hero-text {
+            max-width: 50%;
+        }
+        
+        .main-title-ai {
+            color: var(--color-glow-green);
+            font-size: 2.8em;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        
+        .main-title-effects {
+            font-size: 2.8em;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 40px;
+            font-size: 1.05em;
+            color: var(--color-text-secondary);
+        }
+        
+        .feature-list li {
+            margin-bottom: 8px;
+        }
+        /* The Buttons */
+        
+        .button-group {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 2px solid var(--color-glow-green);
+            background: transparent;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .button:hover {
+            background-color: var(--color-glow-green);
+            color: var(--color-dark-bg);
+        }
+        /* The Image (Placeholder) */
+        
+        .hero-image {
+            width: 45%;
+            /* The image itself is a complex 3D render, 
+               so we use a placeholder that matches its shape/glow */
+            position: relative;
+            height: 400px;
+            /* Adjust height to match aspect ratio */
+        }
+        /* Placeholder for the Image (to simulate the glow/position) */
+        
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* The glow behind the character */
+            box-shadow: 0 0 100px 30px rgba(205, 255, 0, 0.4);
+            border-radius: 50%;
+            opacity: 0.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        /* --- 5. Stats Section (Bottom Bar) --- */
+        
+        .stats-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            width: 20%;
+            /* Distribute space */
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--color-glow-green);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            color: var(--color-text-secondary);
+            opacity: 0.8;
+        }
+        /* --- 6. Media Queries (Basic Responsiveness) --- */
+        
+        @media (max-width: 900px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-text {
+                max-width: 100%;
+                margin-top: 40px;
+            }
+            .main-title-ai,
+            .main-title-effects {
+                font-size: 2.2em;
+            }
+            .hero-image {
+                width: 80%;
+                height: 300px;
+            }
+            .button-group {
+                justify-content: center;
+            }
+            .feature-list {
+                text-align: left;
+                /* Keep list items left-aligned */
+                margin: 30px auto;
+                max-width: 400px;
+            }
+            .stats-section {
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .stat-item {
+                width: 45%;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="hero-section">
+            <div class="hero-text">
+                <h1 class="main-title-ai">AI Voice Changer</h1>
+                <h2 class="main-title-effects">Funny Effects</h2>
+
+                <p class="subtitle">Experience Endless Innovation with AI Voice Changer</p>
+
+                <ul class="feature-list">
+                    <li>Easily mimic your favourite celebrities.</li>
+                    <li>Watch hilarious sound prank reels.</li>
+                    <li>Convert text to speech effortlessly.</li>
+                    <li>Add cool voice and video effects.</li>
+                </ul>
+
+                <div class="button-group">
+                    <a href="#" class="button">Download Now</a>
+                    <a href="#" class="button">Learn More</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">250K +</div>
+                <div class="stat-label">Happy User</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500K</div>
+                <div class="stat-label">App Installed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">20K +</div>
+                <div class="stat-label">Download Per Day</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1K +</div>
+                <div class="stat-label">Positive Review</div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
