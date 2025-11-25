@@ -1,97 +1,72 @@
-/* Reset */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-
-/* Body styling */
-
 body {
     font-family: 'Poppins', sans-serif;
-    background: black;
-    backdrop-filter: blur(5px);
-    color: white;
+    color: #fff;
+    background-color: #000;
 }
-
-
-/* Header background gradient */
 
 header {
-    background-color: black;
-    padding: 20px 60px;
+    width: 100%;
+    padding: 18px 0;
+    /*background: rgba(255, 255, 255, 0.2);
+    padding: 18px 0;
+    position: fixed;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);*/
+    background: #000;
 }
-
-
-/* Navbar container */
 
 .navbar {
+    width: 90%;
+    margin: auto;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    align-items: center;
 }
-
-
-/* Logo */
 
 .logo {
-    font-weight: 700;
-    font-size: 1.1rem;
-    letter-spacing: 1px;
-    color: #ffffff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
 }
 
-
-/* Navigation links */
-
 .nav-links {
-    list-style: none;
     display: flex;
-    justify: space-between;
-    width: 535px;
-    height: 17px;
-    gap: 40px;
-    margin-right: 30px;
-    flow: horizontal;
+    list-style: none;
+    gap: 28px;
+    color: white;
 }
 
 .nav-links a {
-    color: #dcdcdc;
     text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s ease;
+    color: #fff;
+    font-size: 15px;
+    opacity: 0.9;
 }
 
 .nav-links a:hover {
-    color: black;
+    opacity: 1;
 }
-
-
-/* Get Started button */
 
 .btn {
-    background: black;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 20px;
-    font-weight: 600;
+    background: #0c0c0c;
+    padding: 10px 22px;
+    border-radius: 25px;
+    color: #fff;
     text-decoration: none;
-    transition: all 0.3s ease;
+    font-weight: 500;
+    border: 1px solid #333;
+    transition: 0.3s;
 }
 
-
-/* Responsive design */
-
-@media (max-width: 900px) {
-    .nav-links {
-        display: none;
-    }
-    .navbar {
-        justify-content: space-between;
-    }
+.btn:hover {
+    background: #151515;
+    transform: scale(1.05);
 }
 
 
@@ -263,8 +238,8 @@ header {
 /* ---------- DEMO SECTION ---------- */
 
 .demo {
-    background: linear-gradient(180deg, #0a0a0a 0%, #121212 100%);
-    padding: 80px 20px;
+    background: #00000000;
+    padding: 80px 10px;
     text-align: center;
 }
 
@@ -293,7 +268,7 @@ header {
 .demo p {
     color: #aaa;
     font-size: 22px;
-    max-width: 600px;
+    max-width: 700px;
     margin: 0 auto 50px;
 }
 
@@ -304,7 +279,7 @@ header {
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
-    margin-left: 300px;
+    margin-left: 150px;
     gap: 40px;
 }
 
@@ -335,58 +310,53 @@ header {
     height: 200px;
 }
 
-.sound-box {
-    background-color: #1a1a1a;
-    border-radius: 16px;
-    padding: 30px;
-    box-shadow: 0 0 20px rgba(184, 255, 0, 0.2);
-    display: inline-block;
+.title-box {
+    background: #0f0f10;
+    padding: 10px 10px;
+    border: 2px solid #c4ff2a;
+    border-radius: 50px;
+    position: relative;
+    top: 25px;
+    z-index: 2;
+    width: 400px;
+    margin-left: 480px;
 }
 
-.sound-title {
+.title-box h2 {
     color: white;
-    font-family: Inter;
-    font-weight: 700;
-    font-style: Bold;
-    font-size: 40px;
-    leading-trim: NONE;
-    line-height: 100%;
-    letter-spacing: 0%;
-    text-align: center;
+    font-size: 24px;
+    margin: 0;
 }
 
-.sound-title span {
-    color: #b8ff00;
-    font-family: Inter;
-    font-weight: 700;
-    font-style: Bold;
-    font-size: 40px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    text-align: center;
+.title-box h2 span {
+    color: #c4ff2a;
 }
 
-.sound-grid {
+.panel {
+    width: 80%;
+    max-width: 840px;
+    height: 500px;
+    background: #131314;
+    border-radius: 25px;
+    border: 2px solid #3a3a3c;
+    padding-top: 60px;
+    position: relative;
+    margin-left: 250px;
+}
+
+.grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 100px;
-    width: 1089;
-    height: 750;
-    top: 2005px;
-    left: 176px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    padding: 20px 40px;
 }
 
-.sound-circle {
-    width: 120px;
-    height: 120px;
-    background: rgba(217, 217, 217, 1);
+.circle {
+    width: 100px;
+    height: 100px;
+    background: #d8d8d8;
     border-radius: 50%;
-    transition: 0.3s;
-}
-
-.sound-circle:hover {
-    background: rgba(208, 245, 0, 1);
-    transform: scale(1.1);
+    margin: auto;
 }
 
 
@@ -395,7 +365,7 @@ header {
 .about {
     padding: 40px 20px;
     text-align: center;
-    background-color: #000;
+    background-color: #131314;
 }
 
 .about h1 {
@@ -405,7 +375,8 @@ header {
 }
 
 .about h1 span {
-    color: rgba(208, 245, 0, 1);
+    color: #D0F500;
+    ;
 }
 
 .about p {
@@ -425,7 +396,10 @@ header {
     justify-content: center;
     align-items: center;
     padding: 40px 20px;
-    background: linear-gradient(135deg, #000 50%, #505c00 100%);
+    width: 500;
+    height: 500;
+    background-color: #0f0f10;
+    background: radial-gradient(circle at 70% 5%, #D0F500 0%, #000 50%);
 }
 
 
@@ -445,7 +419,6 @@ header {
     width: 569px;
     height: 634px;
     border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
     transform: rotate(2deg);
 }
 
@@ -480,26 +453,31 @@ header {
 
 /* ---------- FEATURES SECTION ---------- */
 
-.features-section {
+
+/*.features-section {
     background-color: #0d120a;
-    color: #e9ff70;
     text-align: center;
     padding: 60px 20px;
 }
 
+.features-section h1 span {
+    color: #bfff00;
+}
+
 .feature-card {
     background-color: #1a1e17;
-    border: 2px solid #589600;
+    border: 2px solid #D0F500;
     border-radius: 12px;
     padding: 30px;
     width: calc(33.333% - 20px);
     min-width: 300px;
-}
+}*/
 
 
 /* ---------- USE CASE SECTION ---------- */
 
-.ai-voice-changer-section {
+
+/*.ai-voice-changer-section {
     background: #0d0d00;
     padding: 80px 20px;
     color: #f0f0f0;
@@ -513,7 +491,7 @@ header {
 .main-header h1 {
     font-size: 2.5em;
     margin-bottom: 15px;
-}
+}*/
 
 
 /* ---------- HOW IT WORKS SECTION ---------- */
@@ -576,7 +554,8 @@ header {
     flex-wrap: wrap;
 }
 
-footer {
+
+/*footer {
     text-align: center;
     padding: 30px 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -600,4 +579,4 @@ footer a:hover {
     padding: 15px;
     border-radius: 50%;
     margin-bottom: 10px;
-}
+}*/
